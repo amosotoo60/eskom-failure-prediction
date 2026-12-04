@@ -81,3 +81,23 @@ Prophet models forecast the failure landscape 8 to 16 weeks ahead based on yearl
    - `06_maintenance_priority.csv` (Prophet resource-allocation ranking)
 
 ---
+
+## ⚠️ Limitations and Caveats
+
+This is a coursework-style applied project. Several results should be read with care:
+
+- **Possible information leakage.** Classification (ROC-AUC > 0.99, F1 > 0.98) and severity regression (R² = 0.9936) are unusually strong. Some features, such as the encoded primary failure cause and the rolling failure counts, may be closely tied to the target or constructed using information that would not be available at prediction time. SMOTE and any encoding or scaling steps should be fit inside the training folds only. These scores should be treated as an upper bound until a strictly time-based split (train on earlier years, test on later years) is run.
+- **Event-level, not forward-looking, validation.** Random splits across events from the same stations and periods can overstate real-world performance. A rolling-origin evaluation is the appropriate next step.
+- **Prophet ranking is uncertain.** The 4-month station ranking is a point forecast. The confidence intervals are wide and overlap across several stations, so the ordering of Arnot, Duvha, Medupi and Kendal should not be read as statistically distinguishable.
+- **Anomaly detection precision** is measured against failure flags in the same data, not against independently labelled anomalies.
+- **Data.** Results come from one source of load-loss event records (FY2018 to FY2022). No external validation set was used.
+
+## Next steps
+
+- Re-run all models with a time-based train/test split and leakage-safe preprocessing pipelines.
+- Report forecast intervals and calibration alongside point predictions.
+- Add a baseline (for example, seasonal naive) for the Prophet forecasts.
+
+## Author
+
+Amos Otoo · [GitHub](https://github.com/amosotoo60)
